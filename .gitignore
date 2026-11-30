@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+outputs/*.csv
+outputs/*.json
+!outputs/.gitkeep
+.DS_Store
+Thumbs.db

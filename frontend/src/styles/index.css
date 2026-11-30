@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-app: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #f1f5f9;
+    --border-color: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+  }
+
+  html.dark {
+    --bg-app: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-surface-muted: #0f172a;
+    --border-color: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+  }
+
+  body {
+    font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+  }
+}
+
+.app-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+}
+
+.app-muted {
+  background-color: var(--bg-surface-muted);
+  border-color: var(--border-color);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
