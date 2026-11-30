@@ -1,0 +1,294 @@
+{
+  "always_cooperate": {
+    "agent_id": 2,
+    "strategy": "always_cooperate",
+    "initial_pos": [
+      1,
+      4
+    ],
+    "final_pos": [
+      3,
+      3
+    ],
+    "initial_resources": 30.36,
+    "final_resources": 37.44,
+    "cumulative_payoff": 306.0,
+    "coop_count": 382,
+    "defect_count": 0,
+    "interaction_count": 382,
+    "resources_sent": 0.0,
+    "resources_received": 7.079999999999998,
+    "movement_count": 2,
+    "total_distance": 2.0,
+    "pathfinding_count": 10,
+    "replan_count": 0,
+    "final_movement_status": "waiting_for_interaction",
+    "opponent_memory_size": 4,
+    "sample_interactions": [
+      {
+        "step": 1,
+        "opponent_id": 34,
+        "own_action": "cooperate",
+        "opponent_action": "cooperate",
+        "payoff": 3.0,
+        "reason": "always_cooperate",
+        "resources_after": 35.36
+      },
+      {
+        "step": 3,
+        "opponent_id": 37,
+        "own_action": "cooperate",
+        "opponent_action": "defect",
+        "payoff": 0.0,
+        "reason": "always_cooperate",
+        "resources_after": 35.36
+      },
+      {
+        "step": 7,
+        "opponent_id": 37,
+        "own_action": "cooperate",
+        "opponent_action": "defect",
+        "payoff": 0.0,
+        "reason": "always_cooperate",
+        "resources_after": 35.36
+      },
+      {
+        "step": 8,
+        "opponent_id": 11,
+        "own_action": "cooperate",
+        "opponent_action": "defect",
+        "payoff": 0.0,
+        "reason": "always_cooperate",
+        "resources_after": 35.36
+      },
+      {
+        "step": 9,
+        "opponent_id": 11,
+        "own_action": "cooperate",
+        "opponent_action": "defect",
+        "payoff": 0.0,
+        "reason": "always_cooperate",
+        "resources_after": 35.36
+      }
+    ]
+  },
+  "always_defect": {
+    "agent_id": 18,
+    "strategy": "always_defect",
+    "initial_pos": [
+      4,
+      9
+    ],
+    "final_pos": [
+      2,
+      7
+    ],
+    "initial_resources": 17.05,
+    "final_resources": 50.0,
+    "cumulative_payoff": 1091.0,
+    "coop_count": 0,
+    "defect_count": 467,
+    "interaction_count": 467,
+    "resources_sent": 0.0,
+    "resources_received": 32.949999999999996,
+    "movement_count": 2,
+    "total_distance": 2.0,
+    "pathfinding_count": 18,
+    "replan_count": 1,
+    "final_movement_status": "resource_sufficient",
+    "opponent_memory_size": 7,
+    "sample_interactions": [
+      {
+        "step": 1,
+        "opponent_id": 41,
+        "own_action": "defect",
+        "opponent_action": "cooperate",
+        "payoff": 5.0,
+        "reason": "always_defect",
+        "resources_after": 19.7
+      },
+      {
+        "step": 2,
+        "opponent_id": 45,
+        "own_action": "defect",
+        "opponent_action": "defect",
+        "payoff": 1.0,
+        "reason": "always_defect",
+        "resources_after": 19.7
+      },
+      {
+        "step": 3,
+        "opponent_id": 29,
+        "own_action": "defect",
+        "opponent_action": "cooperate",
+        "payoff": 5.0,
+        "reason": "always_defect",
+        "resources_after": 24.7
+      },
+      {
+        "step": 4,
+        "opponent_id": 41,
+        "own_action": "defect",
+        "opponent_action": "defect",
+        "payoff": 1.0,
+        "reason": "always_defect",
+        "resources_after": 24.7
+      },
+      {
+        "step": 5,
+        "opponent_id": 45,
+        "own_action": "defect",
+        "opponent_action": "defect",
+        "payoff": 1.0,
+        "reason": "always_defect",
+        "resources_after": 24.7
+      }
+    ]
+  },
+  "tit_for_tat": {
+    "agent_id": 14,
+    "strategy": "tit_for_tat",
+    "initial_pos": [
+      6,
+      0
+    ],
+    "final_pos": [
+      6,
+      0
+    ],
+    "initial_resources": 46.78,
+    "final_resources": 46.78,
+    "cumulative_payoff": 201.0,
+    "coop_count": 1,
+    "defect_count": 201,
+    "interaction_count": 202,
+    "resources_sent": 0.0,
+    "resources_received": 0.0,
+    "movement_count": 0,
+    "total_distance": 0.0,
+    "pathfinding_count": 7,
+    "replan_count": 0,
+    "final_movement_status": "waiting_for_interaction",
+    "opponent_memory_size": 1,
+    "sample_interactions": [
+      {
+        "step": 1,
+        "opponent_id": 5,
+        "own_action": "cooperate",
+        "opponent_action": "defect",
+        "payoff": 0.0,
+        "reason": "first_interaction",
+        "resources_after": 46.78
+      },
+      {
+        "step": 4,
+        "opponent_id": 5,
+        "own_action": "defect",
+        "opponent_action": "defect",
+        "payoff": 1.0,
+        "reason": "opponent_last_defect",
+        "resources_after": 46.78
+      },
+      {
+        "step": 5,
+        "opponent_id": 5,
+        "own_action": "defect",
+        "opponent_action": "defect",
+        "payoff": 1.0,
+        "reason": "opponent_last_defect",
+        "resources_after": 46.78
+      },
+      {
+        "step": 6,
+        "opponent_id": 5,
+        "own_action": "defect",
+        "opponent_action": "defect",
+        "payoff": 1.0,
+        "reason": "opponent_last_defect",
+        "resources_after": 46.78
+      },
+      {
+        "step": 7,
+        "opponent_id": 5,
+        "own_action": "defect",
+        "opponent_action": "defect",
+        "payoff": 1.0,
+        "reason": "opponent_last_defect",
+        "resources_after": 46.78
+      }
+    ]
+  },
+  "random": {
+    "agent_id": 43,
+    "strategy": "random",
+    "initial_pos": [
+      0,
+      6
+    ],
+    "final_pos": [
+      1,
+      5
+    ],
+    "initial_resources": 17.05,
+    "final_resources": 50.0,
+    "cumulative_payoff": 1085.0,
+    "coop_count": 189,
+    "defect_count": 207,
+    "interaction_count": 396,
+    "resources_sent": 0.0,
+    "resources_received": 32.95,
+    "movement_count": 1,
+    "total_distance": 1.0,
+    "pathfinding_count": 11,
+    "replan_count": 1,
+    "final_movement_status": "resource_sufficient",
+    "opponent_memory_size": 4,
+    "sample_interactions": [
+      {
+        "step": 2,
+        "opponent_id": 9,
+        "own_action": "defect",
+        "opponent_action": "defect",
+        "payoff": 1.0,
+        "reason": "random_defect",
+        "resources_after": 17.05
+      },
+      {
+        "step": 3,
+        "opponent_id": 9,
+        "own_action": "defect",
+        "opponent_action": "defect",
+        "payoff": 1.0,
+        "reason": "random_defect",
+        "resources_after": 17.05
+      },
+      {
+        "step": 4,
+        "opponent_id": 9,
+        "own_action": "cooperate",
+        "opponent_action": "defect",
+        "payoff": 0.0,
+        "reason": "random_cooperate",
+        "resources_after": 17.05
+      },
+      {
+        "step": 5,
+        "opponent_id": 49,
+        "own_action": "defect",
+        "opponent_action": "cooperate",
+        "payoff": 5.0,
+        "reason": "random_defect",
+        "resources_after": 17.05
+      },
+      {
+        "step": 6,
+        "opponent_id": 9,
+        "own_action": "cooperate",
+        "opponent_action": "defect",
+        "payoff": 0.0,
+        "reason": "random_cooperate",
+        "resources_after": 17.05
+      }
+    ]
+  }
+}

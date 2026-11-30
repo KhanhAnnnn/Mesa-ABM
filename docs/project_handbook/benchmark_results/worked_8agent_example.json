@@ -1,0 +1,740 @@
+[
+  {
+    "step": 0,
+    "agents": [
+      {
+        "id": 1,
+        "strategy": "always_cooperate",
+        "pos": [
+          1,
+          2
+        ],
+        "res": 27.03,
+        "payoff": 0.0,
+        "status": "stationary",
+        "target": null
+      },
+      {
+        "id": 2,
+        "strategy": "always_defect",
+        "pos": [
+          3,
+          2
+        ],
+        "res": 45.67,
+        "payoff": 0.0,
+        "status": "stationary",
+        "target": null
+      },
+      {
+        "id": 3,
+        "strategy": "tit_for_tat",
+        "pos": [
+          2,
+          1
+        ],
+        "res": 61.34,
+        "payoff": 0.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 4,
+        "strategy": "always_cooperate",
+        "pos": [
+          3,
+          4
+        ],
+        "res": 29.04,
+        "payoff": 0.0,
+        "status": "stationary",
+        "target": null
+      },
+      {
+        "id": 5,
+        "strategy": "tit_for_tat",
+        "pos": [
+          1,
+          3
+        ],
+        "res": 34.95,
+        "payoff": 0.0,
+        "status": "stationary",
+        "target": null
+      },
+      {
+        "id": 6,
+        "strategy": "random",
+        "pos": [
+          4,
+          0
+        ],
+        "res": 89.23,
+        "payoff": 0.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 7,
+        "strategy": "always_defect",
+        "pos": [
+          4,
+          3
+        ],
+        "res": 51.04,
+        "payoff": 0.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 8,
+        "strategy": "random",
+        "pos": [
+          0,
+          4
+        ],
+        "res": 21.44,
+        "payoff": 0.0,
+        "status": "stationary",
+        "target": null
+      }
+    ],
+    "movements": [],
+    "interactions": [],
+    "edges": 6,
+    "metrics": {
+      "step": 0,
+      "total_agents": 8,
+      "total_resources": 359.74,
+      "average_resources": 44.9675,
+      "resource_std": 20.898352656369834,
+      "min_resources": 21.44,
+      "max_resources": 89.23,
+      "gini_coefficient": 0.25115361094123534,
+      "resource_sufficiency_rate": 37.5,
+      "resource_deficiency_rate": 62.5,
+      "step_cooperation_rate": null,
+      "step_defection_rate": null,
+      "cooperation_rate": null,
+      "defection_rate": null,
+      "total_payoff": 0.0,
+      "average_payoff": 0.0,
+      "step_interaction_count": 0,
+      "interaction_count": 0,
+      "step_successful_transaction_count": 0,
+      "successful_transaction_count": 0,
+      "step_transferred_resources": 0.0,
+      "total_transferred_resources": 0.0
+    }
+  },
+  {
+    "step": 1,
+    "agents": [
+      {
+        "id": 1,
+        "strategy": "always_cooperate",
+        "pos": [
+          1,
+          2
+        ],
+        "res": 32.03,
+        "payoff": 3.0,
+        "status": "waiting_for_interaction",
+        "target": 3
+      },
+      {
+        "id": 2,
+        "strategy": "always_defect",
+        "pos": [
+          3,
+          1
+        ],
+        "res": 45.67,
+        "payoff": 1.0,
+        "status": "in_interaction_range",
+        "target": 6
+      },
+      {
+        "id": 3,
+        "strategy": "tit_for_tat",
+        "pos": [
+          2,
+          1
+        ],
+        "res": 56.34,
+        "payoff": 3.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 4,
+        "strategy": "always_cooperate",
+        "pos": [
+          3,
+          3
+        ],
+        "res": 29.04,
+        "payoff": 0.0,
+        "status": "moving_to_target",
+        "target": 3
+      },
+      {
+        "id": 5,
+        "strategy": "tit_for_tat",
+        "pos": [
+          2,
+          3
+        ],
+        "res": 34.95,
+        "payoff": 0.0,
+        "status": "moving_to_target",
+        "target": 6
+      },
+      {
+        "id": 6,
+        "strategy": "random",
+        "pos": [
+          4,
+          0
+        ],
+        "res": 89.23,
+        "payoff": 1.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 7,
+        "strategy": "always_defect",
+        "pos": [
+          4,
+          3
+        ],
+        "res": 51.04,
+        "payoff": 5.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 8,
+        "strategy": "random",
+        "pos": [
+          1,
+          4
+        ],
+        "res": 21.44,
+        "payoff": 5.0,
+        "status": "moving_to_target",
+        "target": 3
+      }
+    ],
+    "movements": [
+      {
+        "agent_id": 2,
+        "from": [
+          3,
+          2
+        ],
+        "to": [
+          3,
+          1
+        ],
+        "target": 6,
+        "reason": "astar_step"
+      },
+      {
+        "agent_id": 4,
+        "from": [
+          3,
+          4
+        ],
+        "to": [
+          3,
+          3
+        ],
+        "target": 3,
+        "reason": "astar_step"
+      },
+      {
+        "agent_id": 8,
+        "from": [
+          0,
+          4
+        ],
+        "to": [
+          1,
+          4
+        ],
+        "target": 3,
+        "reason": "astar_step"
+      },
+      {
+        "agent_id": 5,
+        "from": [
+          1,
+          3
+        ],
+        "to": [
+          2,
+          3
+        ],
+        "target": 6,
+        "reason": "astar_step"
+      }
+    ],
+    "interactions": [
+      {
+        "a": 6,
+        "b": 2,
+        "act_a": "defect",
+        "act_b": "defect",
+        "pay_a": 1.0,
+        "pay_b": 1.0,
+        "tx": 0.0
+      },
+      {
+        "a": 3,
+        "b": 1,
+        "act_a": "cooperate",
+        "act_b": "cooperate",
+        "pay_a": 3.0,
+        "pay_b": 3.0,
+        "tx": 5.0
+      },
+      {
+        "a": 4,
+        "b": 7,
+        "act_a": "cooperate",
+        "act_b": "defect",
+        "pay_a": 0.0,
+        "pay_b": 5.0,
+        "tx": 0.0
+      },
+      {
+        "a": 5,
+        "b": 8,
+        "act_a": "cooperate",
+        "act_b": "defect",
+        "pay_a": 0.0,
+        "pay_b": 5.0,
+        "tx": 0.0
+      }
+    ],
+    "edges": 7,
+    "metrics": {
+      "step": 1,
+      "total_agents": 8,
+      "total_resources": 359.74,
+      "average_resources": 44.9675,
+      "resource_std": 20.00259092592757,
+      "min_resources": 21.44,
+      "max_resources": 89.23,
+      "gini_coefficient": 0.235857841774615,
+      "resource_sufficiency_rate": 37.5,
+      "resource_deficiency_rate": 62.5,
+      "step_cooperation_rate": 50.0,
+      "step_defection_rate": 50.0,
+      "cooperation_rate": 50.0,
+      "defection_rate": 50.0,
+      "total_payoff": 18.0,
+      "average_payoff": 2.25,
+      "step_interaction_count": 4,
+      "interaction_count": 4,
+      "step_successful_transaction_count": 1,
+      "successful_transaction_count": 1,
+      "step_transferred_resources": 5.0,
+      "total_transferred_resources": 5.0
+    }
+  },
+  {
+    "step": 2,
+    "agents": [
+      {
+        "id": 1,
+        "strategy": "always_cooperate",
+        "pos": [
+          1,
+          2
+        ],
+        "res": 32.03,
+        "payoff": 3.0,
+        "status": "waiting_for_interaction",
+        "target": 3
+      },
+      {
+        "id": 2,
+        "strategy": "always_defect",
+        "pos": [
+          3,
+          1
+        ],
+        "res": 50.0,
+        "payoff": 6.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 3,
+        "strategy": "tit_for_tat",
+        "pos": [
+          2,
+          1
+        ],
+        "res": 52.01,
+        "payoff": 3.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 4,
+        "strategy": "always_cooperate",
+        "pos": [
+          4,
+          2
+        ],
+        "res": 29.04,
+        "payoff": 3.0,
+        "status": "moving_to_target",
+        "target": 6
+      },
+      {
+        "id": 5,
+        "strategy": "tit_for_tat",
+        "pos": [
+          3,
+          2
+        ],
+        "res": 34.95,
+        "payoff": 3.0,
+        "status": "moving_to_target",
+        "target": 6
+      },
+      {
+        "id": 6,
+        "strategy": "random",
+        "pos": [
+          4,
+          0
+        ],
+        "res": 89.23,
+        "payoff": 1.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 7,
+        "strategy": "always_defect",
+        "pos": [
+          4,
+          3
+        ],
+        "res": 51.04,
+        "payoff": 5.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 8,
+        "strategy": "random",
+        "pos": [
+          1,
+          3
+        ],
+        "res": 21.44,
+        "payoff": 10.0,
+        "status": "moving_to_target",
+        "target": 3
+      }
+    ],
+    "movements": [
+      {
+        "agent_id": 8,
+        "from": [
+          1,
+          4
+        ],
+        "to": [
+          1,
+          3
+        ],
+        "target": 3,
+        "reason": "astar_step"
+      },
+      {
+        "agent_id": 5,
+        "from": [
+          2,
+          3
+        ],
+        "to": [
+          3,
+          2
+        ],
+        "target": 6,
+        "reason": "astar_step"
+      },
+      {
+        "agent_id": 4,
+        "from": [
+          3,
+          3
+        ],
+        "to": [
+          4,
+          2
+        ],
+        "target": 6,
+        "reason": "astar_step"
+      }
+    ],
+    "interactions": [
+      {
+        "a": 3,
+        "b": 2,
+        "act_a": "cooperate",
+        "act_b": "defect",
+        "pay_a": 0.0,
+        "pay_b": 5.0,
+        "tx": 4.329999999999998
+      },
+      {
+        "a": 5,
+        "b": 4,
+        "act_a": "cooperate",
+        "act_b": "cooperate",
+        "pay_a": 3.0,
+        "pay_b": 3.0,
+        "tx": 0.0
+      },
+      {
+        "a": 8,
+        "b": 1,
+        "act_a": "defect",
+        "act_b": "cooperate",
+        "pay_a": 5.0,
+        "pay_b": 0.0,
+        "tx": 0.0
+      }
+    ],
+    "edges": 10,
+    "metrics": {
+      "step": 2,
+      "total_agents": 8,
+      "total_resources": 359.74,
+      "average_resources": 44.9675,
+      "resource_std": 19.830294847782774,
+      "min_resources": 21.44,
+      "max_resources": 89.23,
+      "gini_coefficient": 0.2298396063823873,
+      "resource_sufficiency_rate": 50.0,
+      "resource_deficiency_rate": 50.0,
+      "step_cooperation_rate": 66.66666666666666,
+      "step_defection_rate": 33.33333333333333,
+      "cooperation_rate": 57.14285714285714,
+      "defection_rate": 42.857142857142854,
+      "total_payoff": 34.0,
+      "average_payoff": 4.25,
+      "step_interaction_count": 3,
+      "interaction_count": 7,
+      "step_successful_transaction_count": 1,
+      "successful_transaction_count": 2,
+      "step_transferred_resources": 4.329999999999998,
+      "total_transferred_resources": 9.329999999999998
+    }
+  },
+  {
+    "step": 3,
+    "agents": [
+      {
+        "id": 1,
+        "strategy": "always_cooperate",
+        "pos": [
+          1,
+          2
+        ],
+        "res": 32.03,
+        "payoff": 3.0,
+        "status": "waiting_for_interaction",
+        "target": 3
+      },
+      {
+        "id": 2,
+        "strategy": "always_defect",
+        "pos": [
+          3,
+          1
+        ],
+        "res": 50.0,
+        "payoff": 11.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 3,
+        "strategy": "tit_for_tat",
+        "pos": [
+          2,
+          1
+        ],
+        "res": 50.0,
+        "payoff": 6.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 4,
+        "strategy": "always_cooperate",
+        "pos": [
+          3,
+          2
+        ],
+        "res": 29.04,
+        "payoff": 3.0,
+        "status": "moving_to_target",
+        "target": 6
+      },
+      {
+        "id": 5,
+        "strategy": "tit_for_tat",
+        "pos": [
+          4,
+          1
+        ],
+        "res": 34.95,
+        "payoff": 3.0,
+        "status": "in_interaction_range",
+        "target": 6
+      },
+      {
+        "id": 6,
+        "strategy": "random",
+        "pos": [
+          4,
+          0
+        ],
+        "res": 89.23,
+        "payoff": 6.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 7,
+        "strategy": "always_defect",
+        "pos": [
+          4,
+          3
+        ],
+        "res": 51.04,
+        "payoff": 5.0,
+        "status": "resource_sufficient",
+        "target": null
+      },
+      {
+        "id": 8,
+        "strategy": "random",
+        "pos": [
+          2,
+          2
+        ],
+        "res": 23.45,
+        "payoff": 13.0,
+        "status": "in_interaction_range",
+        "target": 3
+      }
+    ],
+    "movements": [
+      {
+        "agent_id": 5,
+        "from": [
+          3,
+          2
+        ],
+        "to": [
+          4,
+          1
+        ],
+        "target": 6,
+        "reason": "astar_step"
+      },
+      {
+        "agent_id": 4,
+        "from": [
+          4,
+          2
+        ],
+        "to": [
+          3,
+          2
+        ],
+        "target": 6,
+        "reason": "astar_step"
+      },
+      {
+        "agent_id": 8,
+        "from": [
+          1,
+          3
+        ],
+        "to": [
+          2,
+          2
+        ],
+        "target": 3,
+        "reason": "astar_step"
+      }
+    ],
+    "interactions": [
+      {
+        "a": 5,
+        "b": 6,
+        "act_a": "cooperate",
+        "act_b": "defect",
+        "pay_a": 0.0,
+        "pay_b": 5.0,
+        "tx": 0.0
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "act_a": "defect",
+        "act_b": "cooperate",
+        "pay_a": 5.0,
+        "pay_b": 0.0,
+        "tx": 0.0
+      },
+      {
+        "a": 3,
+        "b": 8,
+        "act_a": "cooperate",
+        "act_b": "cooperate",
+        "pay_a": 3.0,
+        "pay_b": 3.0,
+        "tx": 2.010000000000005
+      }
+    ],
+    "edges": 13,
+    "metrics": {
+      "step": 3,
+      "total_agents": 8,
+      "total_resources": 359.74,
+      "average_resources": 44.9675,
+      "resource_std": 19.46507625852003,
+      "min_resources": 23.450000000000006,
+      "max_resources": 89.23,
+      "gini_coefficient": 0.22218129760382502,
+      "resource_sufficiency_rate": 50.0,
+      "resource_deficiency_rate": 50.0,
+      "step_cooperation_rate": 66.66666666666666,
+      "step_defection_rate": 33.33333333333333,
+      "cooperation_rate": 60.0,
+      "defection_rate": 40.0,
+      "total_payoff": 50.0,
+      "average_payoff": 6.25,
+      "step_interaction_count": 3,
+      "interaction_count": 10,
+      "step_successful_transaction_count": 1,
+      "successful_transaction_count": 3,
+      "step_transferred_resources": 2.010000000000005,
+      "total_transferred_resources": 11.340000000000003
+    }
+  }
+]
