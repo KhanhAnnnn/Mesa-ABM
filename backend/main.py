@@ -1,4 +1,4 @@
-"""FastAPI application entrypoint for Decentralized Resource Sharing Simulation V1.1."""
+"""FastAPI application entrypoint for Decentralized Resource Sharing Simulation V1.2."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Decentralized Resource Sharing Simulation API",
-    version="1.1.0",
+    version="1.2.0",
     lifespan=lifespan,
 )
 

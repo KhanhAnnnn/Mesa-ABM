@@ -163,6 +163,74 @@ def export_experiment_summary_csv(
     return out
 
 
+MOBILITY_SUMMARY_SYSTEM_METRICS = [
+    "cooperation_rate",
+    "gini_coefficient",
+    "resource_sufficiency_rate",
+    "average_payoff",
+    "successful_transaction_count",
+    "interaction_count",
+    "total_transferred_resources",
+]
+
+MOBILITY_SUMMARY_MOBILITY_METRICS = [
+    "total_movements",
+    "total_distance_traveled",
+    "pathfinding_count",
+    "replanning_count",
+    "pathfinding_success_rate",
+    "target_reach_rate",
+    "search_success_rate",
+]
+
+
+def _sample_stats(values: list[Any]) -> dict[str, float | None]:
+    """Mean, sample standard deviation (ddof=1), min, max over valid values."""
+    import numpy as np
+
+    valid = [float(v) for v in values if v is not None]
+    if not valid:
+        return {"mean": None, "std": None, "min": None, "max": None}
+    arr = np.asarray(valid, dtype=float)
+    return {
+        "mean": float(np.mean(arr)),
+        "std": float(np.std(arr, ddof=1)) if len(valid) > 1 else 0.0,
+        "min": float(np.min(arr)),
+        "max": float(np.max(arr)),
+    }
+
+
+def export_mobility_experiment_summary_csv(
+    batches: list[BatchExperimentResult],
+    filename: str = "mobility_experiment_summary.csv",
+    output_dir: Path | None = None,
+) -> Path:
+    """Export the V1.2 Mobility comparison (A-F) summary to CSV.
+
+    One row per scenario; each metric is reported as mean, sample std
+    (ddof=1), min and max across the batch runs.
+    """
+    out = _ensure_output_dir(output_dir) / filename
+    rows: list[dict[str, Any]] = []
+    for batch in batches:
+        row: dict[str, Any] = {
+            "scenario_key": batch.scenario_key,
+            "num_runs": batch.num_runs,
+            "duration_seconds": round(batch.duration_seconds, 4),
+        }
+        for metric in MOBILITY_SUMMARY_SYSTEM_METRICS:
+            stats = _sample_stats([r.final_metrics.get(metric) for r in batch.runs])
+            for stat_name, stat_val in stats.items():
+                row[f"{metric}_{stat_name}"] = stat_val
+        for metric in MOBILITY_SUMMARY_MOBILITY_METRICS:
+            stats = _sample_stats([r.mobility_metrics.get(metric) for r in batch.runs])
+            for stat_name, stat_val in stats.items():
+                row[f"{metric}_{stat_name}"] = stat_val
+        rows.append(row)
+    pd.DataFrame(rows).to_csv(out, index=False, encoding="utf-8-sig")
+    return out
+
+
 def export_all_simulation_data(
     model: ResourceSharingModel,
     output_dir: Path | None = None,

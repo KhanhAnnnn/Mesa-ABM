@@ -1,1 +1,1 @@
-"""FastAPI Backend package for Decentralized Resource Sharing Simulation V1.1."""
+"""FastAPI Backend package for Decentralized Resource Sharing Simulation V1.2."""

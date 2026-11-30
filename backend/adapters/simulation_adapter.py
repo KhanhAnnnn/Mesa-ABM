@@ -724,13 +724,13 @@ class SimulationAdapter:
         base_cfg.validate()
         shared = generate_shared_initial_conditions(base_cfg, num_runs=num_runs)
 
+        # Canonical preset definitions live in configs/mobility_scenarios.json;
+        # the adapter keeps its historical scenario keys via each preset's api_key.
+        from simulation.config import load_mobility_scenarios
+
         scenarios = [
-            ("mobility_a_static", {"mobility_enabled": False}),
-            ("mobility_b_random_walk", {"mobility_enabled": True, "movement_algorithm": "random_walk", "observation_radius": 3, "resource_search_memory": False}),
-            ("mobility_c_astar_local", {"mobility_enabled": True, "movement_algorithm": "a_star", "observation_radius": 3, "replanning_mode": "event_driven", "resource_search_memory": False}),
-            ("mobility_d_astar_wide", {"mobility_enabled": True, "movement_algorithm": "a_star", "observation_radius": 5, "replanning_mode": "event_driven", "resource_search_memory": False}),
-            ("mobility_e_astar_memory", {"mobility_enabled": True, "movement_algorithm": "a_star", "observation_radius": 3, "replanning_mode": "event_driven", "resource_search_memory": True}),
-            ("mobility_f_astar_every_step", {"mobility_enabled": True, "movement_algorithm": "a_star", "observation_radius": 3, "replanning_mode": "every_step", "resource_search_memory": False}),
+            (preset.get("api_key", key), preset.get("mobility", {}))
+            for key, preset in load_mobility_scenarios().items()
         ]
 
         results = []

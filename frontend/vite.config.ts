@@ -18,6 +18,18 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    chunkSizeWarningLimit: 1400,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          charts: ['recharts'],
+          network: ['cytoscape'],
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

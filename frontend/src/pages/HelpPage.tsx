@@ -3,7 +3,7 @@ export function HelpPage() {
     <div className="space-y-4 text-sm">
       <div className="app-surface rounded-xl border p-5 shadow-sm">
         <h3 className="mb-2 text-base font-semibold">
-          Hướng dẫn sử dụng – Mô phỏng chia sẻ tài nguyên phi tập trung (V1.1)
+          Hướng dẫn sử dụng – Mô phỏng chia sẻ tài nguyên phi tập trung (V1.2)
         </h3>
         <p className="text-muted text-xs leading-relaxed">
           Hệ thống kết hợp Mô hình đa tác tử (Mesa ABM) với Lý thuyết trò chơi (Thế lưỡng nan của tù nhân lặp lại)
@@ -19,11 +19,11 @@ export function HelpPage() {
       </div>
 
       <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-xs text-amber-200">
-        <h4 className="mb-2 text-sm font-semibold">Giới hạn khoa học của mô hình (V1.0 / V1.1)</h4>
+        <h4 className="mb-2 text-sm font-semibold">Giới hạn khoa học của mô hình (V1.0 – V1.2)</h4>
         <ul className="list-disc space-y-1 pl-5">
           <li>Chiến lược của tác tử được cố định trong suốt mô phỏng (không có tiến hóa chiến lược hay học tăng cường).</li>
           <li>Hệ thống tài nguyên đóng: tổng tài nguyên toàn hệ thống luôn được bảo toàn, không sản sinh hoặc tiêu thụ.</li>
-          <li>Tác tử không di chuyển trên lưới.</li>
+          <li>Di chuyển chỉ hoạt động khi bật cấu hình A*; hành vi tĩnh của mô hình V1.0 được giữ nguyên mặc định.</li>
           <li>Điểm lợi ích (Payoff) chỉ dùng đánh giá chiến lược và tách biệt hoàn toàn với tài nguyên thực tế.</li>
         </ul>
       </div>

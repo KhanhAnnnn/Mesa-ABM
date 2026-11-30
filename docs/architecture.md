@@ -2,11 +2,12 @@
 
 ## 1. Nguyên tắc thiết kế
 
-Hệ thống được thiết kế theo nguyên tắc **Separation of Concerns**, tách biệt hoàn toàn giữa:
-- `simulation/`: Lõi ABM (Mesa 3.x), Lý thuyết trò chơi, Giao thức trao đổi tài nguyên P2P và Mạng lân cận.
-- `analytics/`: Thu thập dữ liệu, tính toán chỉ số nghiên cứu, chạy thí nghiệm hàng loạt và xuất CSV/JSON.
-- `localization/`: Quản lý tập trung toàn bộ giao diện tiếng Việt (`vi.json`, `translator.py`).
-- `visualization/`: Giao diện Solara tương tác, có thể thay thế hoặc tách rời mà không ảnh hưởng tới `simulation/`.
+Hệ thống được thiết kế theo nguyên tắc **Separation of Concerns**:
+- `simulation/`: Lõi ABM (Mesa 3.x), chiến lược, trao đổi tài nguyên, di chuyển A* và mạng P2P.
+- `analytics/`: Chỉ số, nhật ký, thí nghiệm và xuất dữ liệu.
+- `backend/`: FastAPI REST, WebSocket và adapter đồng bộ mô phỏng.
+- `frontend/`: React, TypeScript, Vite và giao diện tiếng Việt.
+- `visualization/`: Các phần giao diện Solara legacy dành cho chạy dự phòng.
 
 ## 2. Sơ đồ quyết định của Tác tử (Agent Decision Workflow)
 

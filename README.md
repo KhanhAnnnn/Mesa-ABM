@@ -22,19 +22,33 @@ Không tồn tại bộ điều phối trung tâm (Central Coordinator). Toàn b
 
 ## 3. Công nghệ sử dụng (Technology Stack)
 
+### Backend & Mô phỏng (chính)
+
 - **Python**: 3.11+ (đã kiểm thử trên Python 3.14.4)
 - **Mesa 3.x**: Agent-Based Modeling Framework
-- **Solara**: Interactive Simulation Dashboard (100% tiếng Việt)
+- **FastAPI + Uvicorn + Pydantic**: REST API và quản lý phiên mô phỏng
+- **WebSocket**: Đồng bộ trạng thái mô phỏng theo thời gian thực
 - **NetworkX**: P2P Network Topology
 - **NumPy & Pandas**: Numerical Computation & Data Processing
 - **Matplotlib**: Charts & Spatial/Network Visualization
 - **Pytest**: Automated Testing
 
+### Frontend (chính, từ V1.1)
+
+- **React + TypeScript + Vite**: Giao diện người dùng (tiếng Việt, sáng/tối)
+- **Tailwind CSS + shadcn/ui**: Design system
+- **React Router, TanStack Query, Recharts, Cytoscape.js, Lucide React, SVG**
+
+### Dự phòng (legacy V1.0)
+
+- **Solara**: Dashboard mô phỏng đời đầu, chỉ còn vai trò dự phòng — mã nguồn ở thư mục `visualization/` và điểm vào `app.py`. Không dùng cho V1.1/V1.2.
+
 ## 4. Kiến trúc hệ thống (System Architecture)
 
 ```mermaid
 flowchart TD
-    UI["Visualization Layer (Solara Dashboard - Tiếng Việt)"] --> CTRL["SimulationController & Localization"]
+    UI["Frontend (React + TypeScript + Vite)"] -->|REST API / WebSocket| API["FastAPI Backend"]
+    API --> CTRL["Simulation Adapter"]
     CTRL --> MODEL["Simulation Environment (Mesa ResourceSharingModel)"]
     MODEL --> AGENT["Agent Layer (ResourceAgent)"]
     MODEL --> GT["Game Theory Engine (Iterated Prisoner's Dilemma)"]
@@ -89,9 +103,7 @@ Hoặc chạy riêng từng thành phần:
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
 # Terminal 2 – Frontend React + Vite
-cd frontend
-npm install
-npm run dev
+
 ```
 
 ### Chạy Dashboard Solara V1.0 (Dự phòng)
@@ -112,6 +124,12 @@ Chạy thí nghiệm hàng loạt (Batch Experiment) cho tất cả 6 kịch b�
 
 ```powershell
 .\.venv\Scripts\python.exe run_headless.py --mode batch --steps 500 --runs 10 --seed 42
+```
+
+Chạy so sánh 6 kịch bản Mobility V1.2 (A–F, định nghĩa tại `configs/mobility_scenarios.json`) và xuất `outputs/mobility_experiment_summary.csv`:
+
+```powershell
+.\.venv\Scripts\python.exe run_headless.py --mode mobility --steps 500 --runs 10 --seed 42
 ```
 
 ### Chạy kiểm thử tự động (Pytest)

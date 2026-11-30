@@ -236,3 +236,14 @@ def load_preset_scenarios(path: Path | None = None) -> dict[str, dict[str, Any]]
     target = path or (Path(__file__).resolve().parent.parent / "configs" / "scenarios.json")
     with target.open("r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_mobility_scenarios(path: Path | None = None) -> dict[str, dict[str, Any]]:
+    """Load preset V1.2 Mobility comparison scenarios (A-F) from configs/mobility_scenarios.json.
+
+    Each preset only overrides fields of the nested ``mobility`` configuration;
+    all other simulation parameters stay at the base configuration values.
+    """
+    target = path or (Path(__file__).resolve().parent.parent / "configs" / "mobility_scenarios.json")
+    with target.open("r", encoding="utf-8") as f:
+        return json.load(f)

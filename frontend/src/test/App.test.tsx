@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { AgentGridSvg } from '../components/AgentGridSvg'
 import {
@@ -73,23 +73,46 @@ describe('AgentGridSvg', () => {
 })
 
 describe('App Navigation & Theme', () => {
-  it('renders Vietnamese sidebar navigation and theme toggle', () => {
-    // Mock fetch and WebSocket in jsdom
+  it('renders Vietnamese sidebar navigation and theme toggle', async () => {
     globalThis.fetch = vi.fn(() =>
       Promise.resolve({
         ok: true,
-        json: () => Promise.resolve({}),
+        json: () => Promise.resolve({
+          simulation_id: 'test',
+          status: 'initialized',
+          step: 0,
+          max_steps: 500,
+          speed_ms: 150,
+          initial_total_resources: 0,
+          resource_conserved: true,
+          config: {},
+          metrics: {},
+          mobility_metrics: {},
+          network_metrics: {},
+          strategy_metrics: [],
+          agents: [],
+          latest_interaction: null,
+          latest_movement: null,
+          active_pairs: [],
+          metrics_history: [],
+        }),
       } as Response),
     )
     globalThis.WebSocket = vi.fn(() => ({
+      onopen: null,
+      onmessage: null,
+      onclose: null,
+      onerror: null,
       close: vi.fn(),
     })) as unknown as typeof WebSocket
 
     render(<App />)
 
-    expect(screen.getByText(VI.app.brand)).toBeInTheDocument()
-    expect(screen.getAllByText(VI.nav.overview).length).toBeGreaterThan(0)
-    expect(screen.getByText(VI.nav.simulation)).toBeInTheDocument()
-    expect(screen.getByText(VI.nav.experiments)).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText(VI.app.brand)).toBeInTheDocument()
+      expect(screen.getAllByText(VI.nav.overview).length).toBeGreaterThan(0)
+      expect(screen.getByText(VI.nav.simulation)).toBeInTheDocument()
+      expect(screen.getByText(VI.nav.experiments)).toBeInTheDocument()
+    })
   })
 })

@@ -21,7 +21,13 @@ from backend.schemas.simulation import (
     SimulationConfigSchema,
     SpeedUpdateSchema,
 )
-from simulation.config import ConfigValidationError, SimulationConfig, StrategyType, load_preset_scenarios
+from simulation.config import (
+    ConfigValidationError,
+    SimulationConfig,
+    StrategyType,
+    load_mobility_scenarios,
+    load_preset_scenarios,
+)
 
 router = APIRouter(prefix="/api/v1", tags=["v1"])
 
@@ -250,6 +256,11 @@ def list_experiments() -> dict[str, Any]:
 @router.get("/experiments/presets")
 def get_experiment_presets() -> dict[str, Any]:
     return {"presets": load_preset_scenarios()}
+
+
+@router.get("/experiments/mobility-presets")
+def get_mobility_presets() -> dict[str, Any]:
+    return {"presets": load_mobility_scenarios()}
 
 
 @router.post("/experiments/run")

@@ -10,7 +10,13 @@ from typing import Any
 import numpy as np
 
 from analytics.metrics import compute_strategy_metrics, compute_system_metrics
-from simulation.config import SimulationConfig, SimulationStatus, load_preset_scenarios
+from analytics.mobility_metrics import compute_mobility_metrics
+from simulation.config import (
+    SimulationConfig,
+    SimulationStatus,
+    load_mobility_scenarios,
+    load_preset_scenarios,
+)
 from simulation.model import ResourceSharingModel
 
 
@@ -31,6 +37,7 @@ class ExperimentRunResult:
     execution_status: SimulationStatus
     duration_seconds: float
     model_history: list[dict[str, Any]] = field(default_factory=list)
+    mobility_metrics: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -66,6 +73,7 @@ def run_single_experiment(
     duration = time.perf_counter() - start
 
     final_metrics = compute_system_metrics(model)
+    mobility_metrics = compute_mobility_metrics(model)
     strategy_metrics = compute_strategy_metrics(model)
     history = model.datacollector.get_model_vars_dataframe().to_dict("records") if keep_history else []
 
@@ -83,6 +91,7 @@ def run_single_experiment(
         execution_status=model.status,
         duration_seconds=duration,
         model_history=history,
+        mobility_metrics=mobility_metrics,
     )
 
 
@@ -179,6 +188,56 @@ def run_preset_comparison(
         cfg_dict["tit_for_tat_ratio"] = preset["tit_for_tat_ratio"]
         cfg_dict["random_ratio"] = preset["random_ratio"]
         scenario_cfg = SimulationConfig.from_dict(cfg_dict)
+
+        batch = run_batch_experiment(
+            base_config=scenario_cfg,
+            num_runs=num_runs,
+            experiment_name=key,
+            scenario_key=key,
+            shared_initial_conditions=shared_conditions,
+        )
+        results.append(batch)
+
+    return results
+
+
+def build_mobility_config(
+    base_config: SimulationConfig,
+    preset: dict[str, Any],
+) -> SimulationConfig:
+    """Apply a Mobility preset's ``mobility`` overrides on top of a base configuration.
+
+    Only nested MobilityConfig fields are overridden; every other simulation
+    parameter (agents, grid, threshold, transfer limit, steps, strategy mix)
+    is inherited unchanged from ``base_config``.
+    """
+    cfg_dict = base_config.to_dict()
+    cfg_dict["mobility"] = {**cfg_dict.get("mobility", {}), **preset.get("mobility", {})}
+    scenario_cfg = SimulationConfig.from_dict(cfg_dict)
+    scenario_cfg.validate()
+    return scenario_cfg
+
+
+def run_mobility_comparison(
+    base_config: SimulationConfig | None = None,
+    scenario_keys: list[str] | None = None,
+    num_runs: int = 10,
+) -> list[BatchExperimentResult]:
+    """Run batch experiments across the V1.2 Mobility presets (A-F).
+
+    Uses the exact same fairness mechanism as :func:`run_preset_comparison`:
+    identical seeds and identical shared initial conditions for every scenario.
+    """
+    cfg_base = base_config or SimulationConfig.load_default()
+    presets = load_mobility_scenarios()
+    selected = scenario_keys or list(presets.keys())
+    shared_conditions = generate_shared_initial_conditions(cfg_base, num_runs=num_runs)
+
+    results: list[BatchExperimentResult] = []
+    for key in selected:
+        if key not in presets:
+            continue
+        scenario_cfg = build_mobility_config(cfg_base, presets[key])
 
         batch = run_batch_experiment(
             base_config=scenario_cfg,
